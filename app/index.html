@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CepCMD</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><span class="brand-icon">⌘</span><strong>CepCMD</strong><span class="brand-caption">Bir kısayol uzağında.</span></div>
+    <div class="window-actions">
+      <button id="hide" class="icon-button" aria-label="Pencereyi gizle" title="Gizle · ⌘W">−</button>
+    </div>
+  </header>
+  <nav class="tabbar" aria-label="Ana menü">
+    <div class="tabs">
+      <button data-page="chat" class="tab active" aria-pressed="true"><span>✳</span> ChatGPT</button>
+      <button data-page="notes" class="tab" aria-pressed="false"><span>▤</span> Notlar</button>
+      <button data-page="settings" class="tab" aria-pressed="false"><span>⚙</span> Ayarlar</button>
+    </div>
+    <div id="chat-tools" class="chat-tools">
+      <button id="copy-chat" class="small-button" title="ChatGPT’de seçili metni kopyala">Kopyala</button>
+      <button id="paste-chat" class="small-button" title="Önce ChatGPT’nin yazı alanına tıkla">Yapıştır</button>
+      <button id="reload" class="icon-button" aria-label="ChatGPT’yi yenile">↻</button>
+    </div>
+  </nav>
+  <main>
+    <section id="page-chat" class="page chat-page" aria-label="ChatGPT">
+      <div class="chat-empty">
+        <span class="large-mark">✳</span>
+        <h1 id="chat-heading">ChatGPT açılıyor</h1>
+        <p id="chat-description">Hesabına giriş yaptıktan sonra sohbet etmeye başlayabilirsin.</p>
+        <button id="retry" class="primary" hidden>Yeniden dene</button>
+        <button id="open-external-error" class="text-button">Tarayıcıda aç ↗</button>
+      </div>
+    </section>
+    <section id="page-notes" class="page notes-page" aria-label="Notlar" hidden>
+      <div class="section-top"><div><div class="eyebrow">DÜŞÜNCELERİN İÇİN BİR YER</div><h1>Hızlı notların.</h1><p>Yaz, düzenle, kopyala. Hazır olduğunda ChatGPT’ye taşı.</p></div><span class="local-badge">Bu Mac’te</span></div>
+      <div class="note-card">
+        <div class="note-toolbar"><span>Çalışma notu</span><span id="save-status" role="status">Kaydedildi</span></div>
+        <textarea id="note" maxlength="250000" aria-label="Çalışma notu" spellcheck="true" placeholder="Aklındaki soruyu veya kopyaladığın metni buraya bırak…"></textarea>
+        <div class="note-bottom"><span id="char-count">0 karakter</span><span>⌘C kopyala · ⌘V yapıştır</span></div>
+      </div>
+      <div class="note-actions"><button id="paste-note" class="secondary">Panodan yapıştır</button><button id="copy-note" class="secondary">Notu kopyala</button><button id="prepare-chat" class="primary">Kopyala ve ChatGPT’yi aç ↗</button></div>
+      <p class="help-text">Not yalnızca sen kopyaladığında panoya aktarılır. ChatGPT’de yazı alanına tıklayıp ⌘V ile yapıştır.</p>
+    </section>
+    <section id="page-settings" class="page settings-page" aria-label="Ayarlar" hidden>
+      <div class="section-top"><div><div class="eyebrow">SANA GÖRE</div><h1>Küçük ayarlar, kolay erişim.</h1></div></div>
+      <div class="settings-card">
+        <label class="setting-row"><span><strong>Aç / gizle kısayolu</strong><small>Başka bir uygulamadayken de kullanabilirsin.</small></span><select id="shortcut" aria-label="Açma kısayolu"></select></label>
+        <p id="shortcut-error" class="inline-error" role="status" hidden></p>
+        <label class="setting-row"><span><strong>Pencere saydamlığı</strong><small>Sola çektikçe pencere daha saydam olur.</small></span><span class="opacity-control"><input id="opacity" type="range" min="40" max="100" step="1" aria-label="Pencere opaklığı"><span id="opacity-value">90%</span></span></label>
+        <label class="setting-row"><span><strong>Mac açılınca başlat</strong><small id="login-hint">Kısayolun her oturumda hazır olsun.</small></span><input id="login" type="checkbox" role="switch"></label>
+      </div>
+      <div class="info-card"><strong>ChatGPT hesabınla kullan</strong><p>ChatGPT sekmesi doğrudan chatgpt.com’u açar. Ayrı bir API anahtarı gerekmez. Giriş sayfası gömülü tarayıcıyı kabul etmezse “Tarayıcıda aç” seçeneğini kullan; o tarayıcıdaki oturum buraya otomatik aktarılmaz.</p></div>
+      <div class="settings-bottom"><span>CepCMD 1.0 · Bağımsız masaüstü uygulaması</span><button id="quit" class="text-button">Uygulamadan çık</button></div>
+    </section>
+  </main>
+  <footer><span class="connection"><i id="status-dot"></i><span id="status">Bağlanıyor…</span></span><span id="message" role="status" aria-live="polite"></span><div class="footer-right"><button id="external" class="footer-link">Tarayıcıda aç ↗</button><kbd id="hotkey-label">⌥ 1</kbd></div></footer>
+</body>
+</html>

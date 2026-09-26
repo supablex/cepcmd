@@ -1,0 +1,19 @@
+html, body { background: transparent !important; }
+html, html .light, html .dark {
+  --main-surface-background: transparent !important;
+  --main-surface-primary: transparent !important;
+  --bg-primary: transparent !important;
+  --content-fade-surface: transparent !important;
+  --sidebar-surface: rgba(255, 255, 255, 0.18) !important;
+  --sidebar-surface-primary: rgba(255, 255, 255, 0.18) !important;
+  --composer-surface: rgba(255, 255, 255, 0.45) !important;
+  --composer-surface-primary: rgba(255, 255, 255, 0.45) !important;
+  --message-surface: rgba(255, 255, 255, 0.35) !important;
+}
+html.dark, html .dark {
+  --sidebar-surface: rgba(0, 0, 0, 0.18) !important;
+  --sidebar-surface-primary: rgba(0, 0, 0, 0.18) !important;
+  --composer-surface: rgba(0, 0, 0, 0.3) !important;
+  --composer-surface-primary: rgba(0, 0, 0, 0.3) !important;
+  --message-surface: rgba(255, 255, 255, 0.1) !important;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cepcmd-development",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CepCMD kaynak ve kurulum paketi",
+  "scripts": {
+    "start": "electron app",
+    "test": "node --test tests/core.test.cjs",
+    "check": "node --check app/main.cjs && node --check app/core.cjs && node --check app/preload.cjs && node --check app/renderer.js && bash -n CepCMD-Kur.command"
+  },
+  "devDependencies": { "electron": "44.2.0" }
+}

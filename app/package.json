@@ -1,0 +1,9 @@
+{
+  "name": "cepcmd",
+  "productName": "CepCMD",
+  "version": "1.0.0",
+  "description": "Kısayolla açılan ChatGPT ve not penceresi",
+  "main": "main.cjs",
+  "private": true,
+  "license": "MIT"
+}
